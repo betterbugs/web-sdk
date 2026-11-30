@@ -54,7 +54,14 @@ declare module '@betterbugs/web-sdk' {
      */
     issueTypes?: string[];
     metaData?: Record<string | number, string | number | null>;
-    // captureRewindOnScreenshot?: boolean;
+    /**
+     * Attach a rewind (DOM replay of the last 2 minutes before the capture)
+     * to every screenshot report. Can be changed at runtime with
+     * `setCaptureRewindOnScreenshot`.
+     *
+     * @default true
+     */
+    captureRewindOnScreenshot?: boolean;
     /**
      * How a screen recording is captured.
      *
@@ -205,6 +212,9 @@ declare module '@betterbugs/web-sdk' {
 
     // Screenshot method
     captureScreenshot(): void;
+    /** Turn the rewind attached to screenshot reports on or off. */
+    setCaptureRewindOnScreenshot(captureRewindOnScreenshot: boolean): void;
+    getCaptureRewindOnScreenshot(): boolean;
 
     // Bug submission
     submitBug(data: BugReportData): void;
