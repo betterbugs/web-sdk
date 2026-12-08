@@ -99,6 +99,13 @@ declare module '@betterbugs/web-sdk' {
     disableScreenshot?: boolean;
     disableRecording?: boolean;
     /**
+     * Hide the form's "Attach" button, so reporters can't add files of their
+     * own. Screenshots and screen recordings are unaffected.
+     *
+     * @default false
+     */
+    disableAttachment?: boolean;
+    /**
      * Require the reporter to attach media before the bug can be submitted.
      * A screenshot **or** a screen recording satisfies it; file attachments do
      * not. When nothing is captured, submitting shows an inline error next to

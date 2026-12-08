@@ -17,4 +17,7 @@ export interface LoginSuccessResponse {
   workspaceId?: string;
   subscriptionPlanId?: string;
   limits?: LoginSuccessResponseLimits;
+  // The workspace's "Redact Data with Regex" patterns, sent only when its plan
+  // includes sensitive data redaction. See utils/privacyManager.
+  dataRedactRegex?: { pattern: string; flags: string }[];
 }
